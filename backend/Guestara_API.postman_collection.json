@@ -1,0 +1,435 @@
+{
+	"info": {
+		"_postman_id": "guestara-api-collection",
+		"name": "Guestara Menu Management API",
+		"description": "Complete API collection for Guestara Menu Management Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "Create Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Beverages\",\n  \"image\": \"https://example.com/beverages.jpg\",\n  \"description\": \"All types of beverages\",\n  \"taxApplicability\": true,\n  \"tax\": 18,\n  \"taxType\": \"percentage\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories"]
+						}
+					}
+				},
+				{
+					"name": "Get All Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories"]
+						}
+					}
+				},
+				{
+					"name": "Get Category by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{category_id}}",
+									"description": "Category ID or name"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Category by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories/:name",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories", ":name"],
+							"variable": [
+								{
+									"key": "name",
+									"value": "Beverages",
+									"description": "Category name"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Category",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Beverages\",\n  \"image\": \"https://example.com/updated-beverages.jpg\",\n  \"description\": \"Updated description\",\n  \"taxApplicability\": true,\n  \"tax\": 20,\n  \"taxType\": \"percentage\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{category_id}}"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "SubCategories",
+			"item": [
+				{
+					"name": "Create SubCategory",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Cold Drinks\",\n  \"image\": \"https://example.com/cold-drinks.jpg\",\n  \"description\": \"Cold beverages\",\n  \"category\": \"{{category_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/subcategories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "subcategories"]
+						}
+					}
+				},
+				{
+					"name": "Get All SubCategories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/subcategories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "subcategories"]
+						}
+					}
+				},
+				{
+					"name": "Get SubCategories by Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/subcategories/category/:categoryId",
+							"host": ["{{base_url}}"],
+							"path": ["api", "subcategories", "category", ":categoryId"],
+							"variable": [
+								{
+									"key": "categoryId",
+									"value": "{{category_id}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get SubCategory by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/subcategories/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "subcategories", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{subcategory_id}}",
+									"description": "SubCategory ID or name"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get SubCategory by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/subcategories/:name",
+							"host": ["{{base_url}}"],
+							"path": ["api", "subcategories", ":name"],
+							"variable": [
+								{
+									"key": "name",
+									"value": "Cold Drinks",
+									"description": "SubCategory name"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update SubCategory",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Cold Drinks\",\n  \"image\": \"https://example.com/updated-cold-drinks.jpg\",\n  \"description\": \"Updated description\",\n  \"taxApplicability\": true,\n  \"tax\": 18\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/subcategories/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "subcategories", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{subcategory_id}}"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Items",
+			"item": [
+				{
+					"name": "Create Item",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Coca Cola\",\n  \"image\": \"https://example.com/coke.jpg\",\n  \"description\": \"Classic Coca Cola 330ml\",\n  \"category\": \"{{category_id}}\",\n  \"subCategory\": \"{{subcategory_id}}\",\n  \"taxApplicability\": true,\n  \"tax\": 18,\n  \"baseAmount\": 50,\n  \"discount\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/items",
+							"host": ["{{base_url}}"],
+							"path": ["api", "items"]
+						}
+					}
+				},
+				{
+					"name": "Create Item without SubCategory",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Water Bottle\",\n  \"image\": \"https://example.com/water.jpg\",\n  \"description\": \"Mineral Water 500ml\",\n  \"category\": \"{{category_id}}\",\n  \"taxApplicability\": false,\n  \"baseAmount\": 20,\n  \"discount\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/items",
+							"host": ["{{base_url}}"],
+							"path": ["api", "items"]
+						}
+					}
+				},
+				{
+					"name": "Get All Items",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items",
+							"host": ["{{base_url}}"],
+							"path": ["api", "items"]
+						}
+					}
+				},
+				{
+					"name": "Get Items by Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items/category/:categoryId",
+							"host": ["{{base_url}}"],
+							"path": ["api", "items", "category", ":categoryId"],
+							"variable": [
+								{
+									"key": "categoryId",
+									"value": "{{category_id}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Items by SubCategory",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items/subcategory/:subCategoryId",
+							"host": ["{{base_url}}"],
+							"path": ["api", "items", "subcategory", ":subCategoryId"],
+							"variable": [
+								{
+									"key": "subCategoryId",
+									"value": "{{subcategory_id}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Items by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items/search?name=coca",
+							"host": ["{{base_url}}"],
+							"path": ["api", "items", "search"],
+							"query": [
+								{
+									"key": "name",
+									"value": "coca",
+									"description": "Search term for item name"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Item by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "items", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{item_id}}",
+									"description": "Item ID or name"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Item by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items/:name",
+							"host": ["{{base_url}}"],
+							"path": ["api", "items", ":name"],
+							"variable": [
+								{
+									"key": "name",
+									"value": "Coca Cola",
+									"description": "Item name"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Item",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Coca Cola\",\n  \"image\": \"https://example.com/updated-coke.jpg\",\n  \"description\": \"Updated description\",\n  \"baseAmount\": 55,\n  \"discount\": 10\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/items/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "items", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{item_id}}"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000",
+			"type": "string"
+		},
+		{
+			"key": "category_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "subcategory_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "item_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
